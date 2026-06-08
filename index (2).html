@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYC · Family Trip · June 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+
+  :root {
+    --ink: #1a1814;
+    --cream: #f5f0e8;
+    --gold: #b8912a;
+    --gold-light: #d4a843;
+    --rust: #8b3a2f;
+    --sage: #4a5c4e;
+    --stone: #9c9488;
+    --white: #fdfbf7;
+    --day1: #8b3a2f;
+    --day2: #4a5c4e;
+    --day3: #2c4a6e;
+    --day4: #6b3d6b;
+    --day5: #8b6914;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(184,145,42,.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(139,58,47,.12) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 72px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(245,240,232,.65);
+    letter-spacing: 1px;
+    position: relative;
+  }
+  .hero-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto;
+    position: relative;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 26px;
+    position: relative;
+  }
+  .hero-tag {
+    border: 1px solid rgba(184,145,42,.4);
+    color: rgba(245,240,232,.7);
+    padding: 5px 14px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── TABS ───────────────────────────────────────────── */
+  .tabs-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 1px solid rgba(184,145,42,.25);
+  }
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 14px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,.45);
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+  .tab:hover { color: rgba(245,240,232,.75); }
+  .tab.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+
+  /* ── SECTIONS ───────────────────────────────────────── */
+  .section { display: none; max-width: 960px; margin: 0 auto; padding: 48px 20px 80px; }
+  .section.active { display: block; }
+  .section-header { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(26,24,20,.12); }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; margin-bottom: 8px; }
+  .section-header p { color: var(--stone); font-size: 14px; }
+
+  /* ── EDITORIAL FLIGHT BLOCK ─────────────────────────── */
+  .flight-editorial {
+    background: var(--ink);
+    color: var(--cream);
+    margin: 0 0 40px;
+    padding: 28px 32px;
+    border-left: 3px solid var(--gold);
+  }
+  .flight-editorial-inner {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .fe-flight { flex: 1; min-width: 220px; padding: 0 24px 0 0; }
+  .fe-flight:last-of-type { padding: 0 0 0 24px; }
+  .fe-direction {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .fe-route {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    color: var(--cream);
+  }
+  .fe-arrow { color: var(--gold); font-style: normal; margin: 0 6px; }
+  .fe-details { display: flex; flex-direction: column; gap: 5px; }
+  .fe-detail-item { font-size: 12px; color: rgba(245,240,232,.65); }
+  .fe-detail-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,.35);
+    margin-right: 8px;
+  }
+  .fe-divider {
+    width: 1px;
+    background: rgba(184,145,42,.25);
+    margin: 0 0;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+  .fe-conf {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(184,145,42,.2);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,.3);
+  }
+
+  /* ── ITINERARY ──────────────────────────────────────── */
+  .day-block { margin-bottom: 52px; }
+  .day-header { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+  .day-badge {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 700;
+    flex-direction: column; line-height: 1.2;
+  }
+  .day-badge span { font-size: 9px; font-family: 'DM Sans', sans-serif; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; }
+  .day-zone { font-size: 12px; color: var(--stone); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 1px; background: rgba(26,24,20,.1); }
+  .event { position: relative; margin-bottom: 22px; padding: 18px 20px; background: var(--white); border-left: 3px solid #ddd; }
+  .event::before { content: ''; position: absolute; left: -34px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--stone); border: 2px solid var(--cream); }
+  .event.eat { border-left-color: var(--gold); }
+  .event.eat::before { background: var(--gold); }
+  .event.attraction { border-left-color: var(--sage); }
+  .event.attraction::before { background: var(--sage); }
+  .event.tip { border-left-color: #9c8866; background: #faf7f0; }
+  .event.mussel { border-left-color: #2c6e8a; }
+  .event.mussel::before { background: #2c6e8a; }
+  .event-time { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone); margin-bottom: 4px; }
+  .event-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 9px; padding: 2px 8px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; border-radius: 2px; }
+  .badge-reserve { background: #fce8e4; color: var(--rust); }
+  .badge-kids { background: #e8f0e8; color: var(--sage); }
+  .badge-photo { background: #fdf4e0; color: #8b6914; }
+  .badge-local { background: #e4eef2; color: #2c6e8a; }
+  .badge-iconic { background: #f0e8f4; color: #6b3d6b; }
+  .badge-free { background: #f0ece8; color: #5c5248; }
+  .badge-mussel { background: #e0f0f8; color: #2c6e8a; font-weight: 700; }
+  .event-desc { font-size: 13.5px; color: #3a3630; line-height: 1.6; }
+  .event-cost { font-size: 12px; color: var(--stone); margin-top: 6px; }
+  .event-cost strong { color: var(--gold); }
+  .event-duration { font-size: 11px; color: #b0a898; margin-top: 3px; }
+  .transit-box { margin-top: 10px; background: rgba(26,24,20,.03); border-top: 1px solid rgba(26,24,20,.06); padding: 10px 0 0; font-size: 12px; }
+  .t-label { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone); margin-bottom: 4px; }
+  .transit-rec { display: block; font-size: 12px; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+  .transit-row { display: flex; flex-direction: column; gap: 2px; }
+  .transit-opt { font-size: 12px; color: var(--stone); }
+  .transit-opt span { color: var(--ink); }
+
+  /* ── SHARED COMPONENTS ──────────────────────────────── */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 36px; }
+  .info-card { background: var(--white); padding: 24px; border-top: 3px solid var(--gold); }
+  .info-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 14px; font-weight: 400; }
+  .info-card ul { list-style: none; }
+  .info-card ul li { padding: 7px 0; border-bottom: 1px solid rgba(26,24,20,.06); font-size: 13.5px; display: flex; gap: 8px; align-items: flex-start; }
+  .info-card ul li:last-child { border-bottom: none; }
+  .info-card .icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+  .alert { padding: 16px 20px; margin: 20px 0; border-left: 3px solid var(--rust); background: #fef8f7; font-size: 13.5px; }
+  .alert strong { color: var(--rust); }
+  .alert-gold { border-left-color: var(--gold); background: #fdf9f0; }
+  .alert-gold strong { color: #8b6914; }
+  .alert-sage { border-left-color: var(--sage); background: #f0f4f0; }
+  .alert-sage strong { color: var(--sage); }
+  .alert-blue { border-left-color: #2c6e8a; background: #f0f6fa; }
+  .alert-blue strong { color: #2c6e8a; }
+  .section-divider { text-align: center; margin: 36px 0; position: relative; }
+  .section-divider::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(26,24,20,.1); }
+  .section-divider span { position: relative; background: var(--cream); padding: 0 16px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--stone); }
+
+  /* ── RAIN ───────────────────────────────────────────── */
+  .rain-banner { background: var(--day3); color: white; padding: 20px 24px; margin-bottom: 28px; display: flex; gap: 14px; align-items: center; }
+  .rain-icon { font-size: 28px; }
+  .rain-banner h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; }
+  .rain-banner p { font-size: 13px; opacity: .75; margin-top: 2px; }
+
+  /* ── RESTAURANTS ────────────────────────────────────── */
+  .restaurant-feature { background: var(--ink); color: var(--cream); padding: 24px 28px; margin: 28px 0; border-left: 4px solid #2c6e8a; }
+  .restaurant-feature h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--gold-light); margin-bottom: 8px; }
+  .restaurant-feature p { font-size: 13.5px; line-height: 1.7; opacity: .85; }
+
+  /* ── BUDGET ─────────────────────────────────────────── */
+  .budget-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .budget-table th { text-align: left; padding: 10px 14px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone); border-bottom: 1px solid rgba(26,24,20,.12); font-weight: 400; }
+  .budget-table td { padding: 11px 14px; font-size: 13.5px; border-bottom: 1px solid rgba(26,24,20,.06); }
+  .budget-table .amount { text-align: right; font-weight: 500; color: var(--ink); }
+  .budget-table .total td { background: var(--ink); color: var(--cream); }
+  .budget-table .total .amount { color: var(--gold-light); }
+
+  /* ── TOP 10 ─────────────────────────────────────────── */
+  .top10-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .top10-item { background: var(--white); padding: 22px; display: flex; gap: 16px; align-items: flex-start; }
+  .top10-num { font-family: 'Playfair Display', serif; font-size: 28px; color: rgba(26,24,20,.1); line-height: 1; flex-shrink: 0; width: 36px; }
+  .top10-content h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .top10-content p { font-size: 12.5px; color: var(--stone); line-height: 1.5; }
+
+  /* ── RESERVATIONS (editorial) ───────────────────────── */
+  .res-urgent-band {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border-left: 3px solid var(--gold);
+  }
+  .res-urgent-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+  .res-urgent-band p { font-size: 13.5px; line-height: 1.6; opacity: .85; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: rgba(26,24,20,.08); margin-bottom: 36px; }
+  .res-card { background: var(--white); padding: 22px 24px; }
+  .res-card.res-critical { background: #fdfaf5; }
+  .res-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(26,24,20,.08);
+  }
+  .res-when {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 500;
+  }
+  .res-critical .res-when { color: var(--rust); font-weight: 700; }
+  .res-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .res-card-body p { font-size: 13px; color: #3a3630; line-height: 1.6; margin-bottom: 10px; }
+  .res-card-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 0.5px;
+  }
+  .res-card-meta span::before { content: '—'; margin-right: 6px; color: var(--gold); }
+
+  /* ── CHECKLIST (legacy, used in other sections) ─────── */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(26,24,20,.07); font-size: 13.5px; align-items: flex-start; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist .check-icon { width: 20px; height: 20px; border: 1.5px solid var(--gold); border-radius: 3px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--gold); }
+  .checklist .urgency { font-size: 11px; color: var(--rust); font-weight: 500; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer { background: var(--ink); color: rgba(245,240,232,.45); text-align: center; padding: 30px 20px; font-size: 12px; letter-spacing: 1px; }
+  footer em { color: var(--gold-light); font-style: normal; }
+
+  @media (max-width: 600px) {
+    .section { padding: 32px 16px 60px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .top10-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+    .flight-editorial-inner { flex-direction: column; }
+    .fe-flight { padding: 0 0 20px; }
+    .fe-flight:last-of-type { padding: 20px 0 0; }
+    .fe-divider { width: 100%; height: 1px; margin: 0; }
+    .res-grid { grid-template-columns: 1fr; }
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Private Travel Guide</div>
+  <h1>New York<br><em>City</em></h1>
+  <div class="hero-divider"></div>
+  <div class="hero-sub">June 10 – 14, 2026 &nbsp;·&nbsp; Upper West Side</div>
+  <div class="hero-tags">
+    <span class="hero-tag">Empire Hotel</span>
+    <span class="hero-tag">2 Adults · 2 Children</span>
+    <span class="hero-tag">5 Days</span>
+    <span class="hero-tag">JetBlue B6 904 · B6 1603</span>
+  </div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab active" data-tab="itinerary">Itinerary</button>
+    <button class="tab" data-tab="rain">☁️ Rain Plan</button>
+    <button class="tab" data-tab="restaurants">🍽️ Restaurants</button>
+    <button class="tab" data-tab="reservations">Reservations</button>
+    <button class="tab" data-tab="budget">Budget</button>
+    <button class="tab" data-tab="top10">Top 10</button>
+    <button class="tab" data-tab="tips">Pro Tips</button>
+  </div>
+</div>
+
+<div id="itinerary" class="section active">
+<div class="section-header">
+    <h2>Day by Day Itinerary</h2>
+    <p>Five days · Two adults · Two kids · One city that has everything</p>
+  </div>
+
+  <div class="alert alert-gold">
+    You're not here to check boxes. You're here to show your kids what a real city feels like — its rhythm, its food, its scale. Every restaurant in this guide is where New Yorkers actually eat.
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge" style="background:var(--day1);"><span>Day</span>1</div>
+      <div>
+        <div class="day-title">Arrival &amp; The Neighborhood</div>
+        <div class="day-zone">📍 Wednesday Jun 10 · Upper West Side · Central Park · Sempre Oggi</div>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-time">2:01 PM · JFK Terminal 5</div>
+        <div class="event-title">🛬 Land · Baggage claim · Uber XL to hotel</div>
+        <div class="event-desc">Baggage claim in T5 is straightforward. Request Uber XL while waiting at the carousel — address: <strong>44 West 63rd Street, Empire Hotel</strong>. With luggage and two kids, Uber XL is the right call here — the AirTrain + subway adds 75 min and multiple transfers with bags.</div>
+        <div class="event-cost">💰 Uber XL: ~$75–90 · ~50 min</div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">3:30 – 4:30 PM</div>
+        <div class="event-title">🏨 Check-in · Unpack · Rest</div>
+        <div class="event-desc">Drop bags, check in, unpack what you need for tonight. Change out of travel clothes. Rest for 30–45 minutes — no rush. Dinner is at 7:00 PM, you have time.</div>
+        <div class="event-duration">60 min</div>
+      </div>
+
+      <div class="event attraction">
+        <div class="event-time">5:00 – 6:00 PM</div>
+        <div class="event-title">🌳 Central Park — First walk</div>
+        <div class="event-desc">The 72nd Street entrance is 4 minutes from the hotel. Walk to Bethesda Fountain and the Lake — 10 minutes at a slow pace. Let the kids run on the grass. Keep it to 45–50 minutes total. This is a first impression, not a full visit. The park will be there all week.</div>
+        <div class="event-cost">💰 Free</div>
+        <div class="event-duration">60 min · max 10 min walking</div>
+      </div>
+
+      <div class="event eat">
+        <div class="event-time">7:45 PM</div>
+        <div class="event-title">🍝 DINNER: Sempre Oggi <span class="badge badge-local">Northern Italian · UWS</span></div>
+        <div class="event-desc">Michelin Guide-listed Italian on the UWS, 6 minutes from the hotel. Market-driven, seasonal menu that changes daily — house-made pastas, fresh-baked focaccia, and whatever arrived from the farm that morning. Warm neighborhood room with a Garden Room that works well for families. The perfect first-night dinner — no subway, no rush.</div>
+        <div class="event-cost">💰 ~$180–240 family</div>
+        <div class="event-duration">90–120 min · 164 W 75th St · 6 min walk from hotel · Wed open until 10 PM · Reserve on OpenTable</div>
+      </div>
+
+      <div class="event tip">
+        <div class="event-title">🏨 Back to the hotel · Early night</div>
+        <div class="event-desc">First day with kids after a flight ends here. Unpack, bath, early sleep. The rest of the trip starts tomorrow.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge" style="background:var(--day2);"><span>Day</span>2</div>
+      <div>
+        <div class="day-title">Museums &amp; Midtown</div>
+        <div class="day-zone">📍 Thursday Jun 11 · AMNH · El Mitote · The Met · Keens</div>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="event eat">
+        <div class="event-time">8:30 AM</div>
+        <div class="event-title">☕ BREAKFAST: Sarabeth's Central Park South</div>
+        <div class="event-desc">A New York institution since 1981. The lemon ricotta pancakes are the reason people wait an hour on weekends — you won't wait at 8:30 AM on a Thursday. Ask for a window table facing the park. 7-minute walk from the hotel.</div>
+        <div class="event-cost">💰 ~$80–110 family</div>
+        <div class="event-duration">90 min · Reserve on OpenTable · 7 min walk from hotel</div>
+      </div>
+
+      <div class="event attraction">
+        <div class="event-time">10:15 AM – 12:30 PM</div>
+        <div class="event-title">🦕 American Museum of Natural History <span class="badge badge-kids">Kids highlight</span> <span class="badge badge-iconic">⭐ Book ahead</span></div>
+        <div class="event-desc">7-minute walk from Sarabeth's. Security and entry: 10 min. Go straight to the <strong>fourth floor Dinosaur Halls</strong> — the Brachiosaurus skeleton in the Theodore Roosevelt Rotunda stops everyone cold. Morning is the right time: kids are fresh and the halls are at their best energy. Add the Hall of Ocean Life on the way out. Build in a <strong>20-min seated break</strong> at the lower level cafeteria mid-visit.</div>
+        <div class="event-cost">💰 ~$100 family · $25 adult / $14 child</div>
+        <div class="event-duration">2h15 with mid-visit rest · amnh.org · 7 min walk from Sarabeth's</div>
+      </div>
+
+      <div class="event eat">
+        <div class="event-time">12:45 PM</div>
+        <div class="event-title">🌮 LUNCH: El Mitote</div>
+        <div class="event-desc">The best Mexican on the Upper West Side, 5 blocks from AMNH. The quesadillas and tacos al pastor are what you order. Air-conditioned, relaxed, walk-in friendly at lunch on a weekday.</div>
+        <div class="event-cost">💰 ~$60–80 family</div>
+        <div class="event-duration">75 min · 208 Columbus Ave · Daily 11:30 AM–10 PM · 5 min walk from AMNH</div>
+      </div>
+
+      <div class="event tip">
+        <div class="event-time">2:05 – 3:15 PM</div>
+        <div class="event-title">🛌 Rest at the hotel — non-negotiable</div>
+        <div class="event-desc">6 minutes from El Mitote. After AMNH and lunch the kids need horizontal time. 70 minutes of real rest before the Met.</div>
+        <div class="event-duration">70 min</div>
+      </div>
+
+      <div class="event tip">
+        <div class="event-time">3:15 PM</div>
+        <div class="event-title">🚇 Subway → The Met</div>
+        <div class="event-desc">Walk 3 min to 72nd St station. Take the C or B train one stop to 81st St. Then 8 min walk to the Met entrance on 5th Ave. Total door-to-door: ~14 min, max 11 min walking.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">14 min total</div>
+      </div>
+
+      <div class="event attraction">
+        <div class="event-time">3:30 PM – 5:00 PM</div>
+        <div class="event-title">🎨 The Metropolitan Museum of Art</div>
+        <div class="event-desc">Afternoon visit after the rest — enter focused. <strong>Armor Gallery</strong> (ground floor, 20 min — kids will be riveted by the full suits of armor), then the <strong>Egyptian Wing</strong> and Temple of Dendur (20 min). If energy holds, the <strong>Rooftop Café</strong> is open in June with the best open-air view in New York. The Met closes at 5 PM on Thursdays — exit by 4:50 PM.</div>
+        <div class="event-cost">💰 ~$100 family · pay what you wish for NY residents</div>
+        <div class="event-duration">90 min focused · Closes 5 PM Thu sharp</div>
+      </div>
+
+      <div class="event tip">
+        <div class="event-time">5:15 PM</div>
+        <div class="event-title">🚇 Subway → Midtown · Keens</div>
+        <div class="event-desc">Walk 4 min to 86th St station. Take the 4/5/6 to 34th St–Penn Station. 10 min on train. Walk 3 min to Keens. Total: ~17 min, max 7 min walking. Arrive early and have a drink at the bar.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">~17 min total</div>
+      </div>
+
+      <div class="event eat">
+        <div class="event-time">7:00 PM</div>
+        <div class="event-title">🥩 DINNER: Keens Steakhouse <span class="badge badge-iconic">Since 1885</span></div>
+        <div class="event-desc">An institution — 45,000 clay pipes on the ceiling, the mutton chop on the menu since 1885. The prime rib and the filet are what you order. After dinner: 1 train from 34th St → 59th St Columbus Circle (7 min), then 4 min walk to hotel.</div>
+        <div class="event-cost">💰 ~$250–320 family</div>
+        <div class="event-duration">120 min · 72 W 36th St · Reserve via Resy · Mon–Fri 11:45 AM–10:30 PM</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge" style="background:var(--day3);"><span>Day</span>3</div>
+      <div>
+        <div class="day-title">Midtown Done Right</div>
+        <div class="day-zone">📍 Friday Jun 12 · Grand Central · Oyster Bar · SUMMIT · FAO Schwarz · Balthazar</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="event eat">
+        <div class="event-time">8:00 AM</div>
+        <div class="event-title">☕ BREAKFAST: Levain Bakery <span class="badge badge-local">UWS icon</span></div>
+        <div class="event-desc">A walnut chocolate chip cookie the size of a baseball. Grab and go — the 74th Street location opens at 8 AM and is 6 minutes from the hotel on foot.</div>
+        <div class="event-cost">💰 ~$30–40 family</div>
+        <div class="event-duration">30 min grab &amp; go · 6 min walk from hotel</div>
+      </div>
+      <div class="event tip">
+        <div class="event-time">9:00 AM</div>
+        <div class="event-title">🚇 Subway → Grand Central Terminal</div>
+        <div class="event-desc">Walk 3 min to 66th St station. Take the 1 train downtown to Times Sq–42nd St, then the S shuttle to Grand Central. 12 minutes total, 3 min walking.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">12 min total · 3 min walk to station</div>
+      </div>
+      <div class="event attraction">
+        <div class="event-time">9:15 – 11:00 AM</div>
+        <div class="event-title">🏛️ Grand Central Terminal <span class="badge badge-free">Free</span> <span class="badge badge-photo">📸</span></div>
+        <div class="event-desc">One of the great rooms in the world. The main concourse is large but not tiring — there are benches along the sides and the Vanderbilt Hall has seating. Find the <strong>Whispering Gallery</strong> outside the Oyster Bar: opposite corners, whisper — it carries perfectly. Explore the lower level market. Sitting is easy throughout — this is not a tiring visit.</div>
+        <div class="event-cost">💰 Free</div>
+        <div class="event-duration">105 min · Benches throughout · No prolonged walking</div>
+      </div>
+      <div class="event eat">
+        <div class="event-time">11:30 AM</div>
+        <div class="event-title">🦪 LUNCH: Grand Central Oyster Bar <span class="badge badge-iconic">Since 1913</span></div>
+        <div class="event-desc">Two minutes from the main concourse, in the lower level. Under a Guastavino tile vault built in 1913. Request counter seating at the raw bar — you sit the entire time. Oyster pan roast, clam chowder. Open Mon–Fri only.</div>
+        <div class="event-cost">💰 ~$100–140 family</div>
+        <div class="event-duration">90 min · Seated entire time · Reserve on OpenTable</div>
+      </div>
+      <div class="event attraction">
+        <div class="event-time">1:20 PM – 3:20 PM</div>
+        <div class="event-title">🌆 SUMMIT One Vanderbilt <span class="badge badge-iconic">⭐ Book ahead</span> <span class="badge badge-photo">📸</span></div>
+        <div class="event-desc">3-minute walk from Grand Central. Timed entry — book the 1:20 PM slot. The observation experience involves standing and moving through glass rooms, but at a natural pace. The kids will be engaged the entire time. Cannot walk in.</div>
+        <div class="event-cost">💰 ~$160–190 family · $44–50 adult / $33–38 child</div>
+        <div class="event-duration">2 hrs · summitov.com · 3 min walk from GCT</div>
+      </div>
+      <div class="event attraction">
+        <div class="event-time">3:35 PM – 4:50 PM</div>
+        <div class="event-title">🪩 FAO Schwarz <span class="badge badge-kids">Kids highlight</span></div>
+        <div class="event-desc">5-minute walk from SUMMIT. The giant floor piano, stuffed animals, and LEGO section. The kids lead — this is their hour. Air-conditioned, no rushing.</div>
+        <div class="event-cost">💰 Free entry</div>
+        <div class="event-duration">75 min · 5 min walk from SUMMIT · 30 Rockefeller Plaza</div>
+      </div>
+      <div class="event">
+        <div class="event-time">5:05 PM – 6:30 PM</div>
+        <div class="event-title">👜 Fifth Avenue</div>
+        <div class="event-desc">While Rogelio takes the kids to Nintendo World and LEGO Store (both in 30 Rock, same building as FAO) — <strong>Catbird</strong> (50 W 47th), <strong>Saks</strong>, <strong>Gucci</strong>. All within a 5-minute walk of each other. Reconnect at 6:30 PM.</div>
+        <div class="event-cost">💰 Budget as needed</div>
+        <div class="event-duration">85 min · No more than 5 min between any two stops</div>
+      </div>
+      <div class="event tip">
+        <div class="event-time">6:45 PM</div>
+        <div class="event-title">🚇 Subway → SoHo · Balthazar</div>
+        <div class="event-desc">From 5th Ave / 47th–50th St station: take the E or M train downtown to Spring St. 15 min on the train, 3 min walk to Balthazar at 80 Spring St. Arrive with time to have a drink at the bar before your table.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">~18 min total · E/M from 5th Ave → Spring St + 3 min walk</div>
+      </div>
+      <div class="event eat">
+        <div class="event-time">8:00 PM</div>
+        <div class="event-title">🥂 DINNER: Balthazar <span class="badge badge-iconic">SoHo · Since 1997</span></div>
+        <div class="event-desc">From Fifth Ave shopping, the subway drops you at Spring St in 15 minutes — and Balthazar is a 3-minute walk. One of the great brasseries in New York: red leather banquettes, zinc bar, Parisian mirrors, and a room packed every night since 1997. The steak frites, the fruits de mer plateau, and the raw bar of oysters are the reasons people keep coming back. Bread baked daily at Balthazar Bakery next door. Reserve via Resy — fills up fast.</div>
+        <div class="event-cost">💰 ~$220–300 family</div>
+        <div class="event-duration">90–120 min · 80 Spring St, SoHo · Fri open until midnight · Reserve via Resy · 15 min subway from Fifth Ave: E/M to Spring St</div>
+      </div>
+    </div>
+  </div>
+  <!-- DAY 4 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge" style="background:var(--day4);"><span>Day</span>4</div>
+      <div>
+        <div class="day-title">Liberty, Brooklyn &amp; Chelsea</div>
+        <div class="day-zone">📍 Saturday Jun 13 · Ellis Island · DUMBO · Brooklyn Bridge Park · Flex Mussels UES</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="event eat">
+        <div class="event-time">7:30 AM</div>
+        <div class="event-title">☕ Quick breakfast — hotel or corner deli</div>
+        <div class="event-desc">Early start. Grab something at the hotel lobby or the deli on Broadway and 63rd. The ferry schedule is fixed.</div>
+        <div class="event-cost">💰 ~$20–30 family</div>
+        <div class="event-duration">30 min</div>
+      </div>
+      <div class="event tip">
+        <div class="event-time">8:00 AM</div>
+        <div class="event-title">🚇 Subway → Battery Park</div>
+        <div class="event-desc">Walk 3 min to 66th St station. Take the 1 train downtown to Fulton St, transfer to the 4/5 one stop to Bowling Green, then 5 min walk to Battery Park / ferry terminal. Total: ~28 min, with only ~8 min walking.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">28 min · 1 train → Fulton St → 4/5 → Bowling Green + 5 min walk</div>
+      </div>
+      <div class="event attraction">
+        <div class="event-time">9:00 AM – 12:30 PM</div>
+        <div class="event-title">🗽 Statue of Liberty + Ellis Island <span class="badge badge-kids">Kids highlight</span> <span class="badge badge-iconic">⭐ Book now</span></div>
+        <div class="event-desc">First boat of the morning. The ferry ride itself is part of the experience — the statue grows as you approach. On Liberty Island, you'll walk on flat paths around the base and pedestal. Plan two seated breaks: once at the base, once at the Ellis Island main hall. This is a long stretch on your feet — pace it deliberately.</div>
+        <div class="event-cost">💰 ~$76 family · $24 adult / $14 child</div>
+        <div class="event-duration">3h30 · Book pedestal access at nps.gov/stli · Bring snacks</div>
+      </div>
+      <div class="event eat">
+        <div class="event-time">12:45 PM</div>
+        <div class="event-title">🍕 LUNCH: Juliana's Pizza, DUMBO</div>
+        <div class="event-desc">NYC Ferry from Pier 11 to DUMBO (7 min on the water). Then 5-minute walk to Juliana's at 19 Old Fulton St. Coal-fired pizza, thin crust. Walk-in only — arrive before 1 PM to avoid the crowd.</div>
+        <div class="event-cost">💰 ~$60–80 family</div>
+        <div class="event-duration">90 min · 5 min walk from ferry · Walk-in only · Sat 11:30 AM–3:15 PM</div>
+      </div>
+      <div class="event attraction">
+        <div class="event-time">2:30 PM</div>
+        <div class="event-title">📸 Washington Street + Brooklyn Bridge Park</div>
+        <div class="event-desc">Walk 5 minutes from Juliana's to the Washington Street photo spot under the Manhattan Bridge — the most photographed corner in Brooklyn. Then 5 more minutes to Brooklyn Bridge Park for the waterfront view of lower Manhattan. Sit on the grass. The kids can run. <strong>No bridge crossing</strong> — you've already done 3.5 hours on your feet today. The view from the park is better anyway.</div>
+        <div class="event-cost">💰 Free</div>
+        <div class="event-duration">45 min · Max 10 min walking total · Seated rest at the park</div>
+      </div>
+      <div class="event tip">
+        <div class="event-time">3:30 PM</div>
+        <div class="event-title">🚇 Subway → Chelsea</div>
+        <div class="event-desc">Walk 5 min to High St–Brooklyn Bridge station. Take the A or C train directly to 14th St. 15 min on the train, 5 min walking.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">20 min · A/C from High St → 14th St · 5 min walk</div>
+      </div>
+      <div class="event">
+        <div class="event-time">4:00 – 4:30 PM</div>
+        <div class="event-title">📖 Printed Matter</div>
+        <div class="event-desc">The best art book and zine shop in the world. Small, quiet. 10-minute walk from 14th St station — or take a Citi Bike if the kids are done walking. Worth the stop if the energy is there; skip if not.</div>
+        <div class="event-cost">💰 Free to browse</div>
+        <div class="event-duration">30 min · 231 11th Ave · 10 min walk from subway</div>
+      </div>
+      <div class="event">
+        <div class="event-time">4:45 – 5:45 PM</div>
+        <div class="event-title">🎨 Artists &amp; Fleas at Chelsea Market</div>
+        <div class="event-desc">Independent designers and makers inside the old Nabisco factory. 10 minutes from Printed Matter on foot. Air-conditioned, with food options inside if anyone needs a snack.</div>
+        <div class="event-cost">💰 Free entry · snacks available inside</div>
+        <div class="event-duration">60 min · 75 9th Ave · 10 min walk from Printed Matter</div>
+      </div>
+      <div class="event tip">
+        <div class="event-time">6:00 PM</div>
+        <div class="event-title">🚇 Subway → Upper East Side · Flex Mussels</div>
+        <div class="event-desc">From Chelsea Market walk 5 min to 14th St/8th Ave station. Take the A/C/E to 59th St, then the 6 train uptown to 77th St. Walk 3 min to Flex Mussels. Total: ~22 min, max 8 min walking.</div>
+        <div class="event-cost">💰 $2.90/person</div>
+        <div class="event-duration">22 min · A/C to 59th + 6 to 77th + 3 min walk</div>
+      </div>
+      <div class="event eat mussel">
+        <div class="event-time">7:00 PM</div>
+        <div class="event-title">🦪 DINNER: Flex Mussels <span class="badge badge-mussel">🦪 MUSSEL NIGHT</span></div>
+        <div class="event-desc">The best mussels in New York — from Prince Edward Island, in 23 preparations. The Fra Diavolo (spicy tomato) and the Parma (parmigiano cream, lemon, crispy shallots) are the standouts. The broth with bread is the entire point. <strong>Upper East Side only</strong> — West Village location closed permanently. After dinner: 6 train south to 59th, walk or short bus to hotel.</div>
+        <div class="event-cost">💰 ~$160–210 family</div>
+        <div class="event-duration">90 min · 1431 3rd Ave · Reserve on OpenTable · 6 train home</div>
+      </div>
+    </div>
+  </div>
+  <!-- DAY 5 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge" style="background:var(--day5);"><span>Day</span>5</div>
+      <div>
+        <div class="day-title">The Last Morning</div>
+        <div class="day-zone">📍 Sunday Jun 14 · JFK Terminal 5 · Home</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="event tip">
+        <div class="event-time"></div>
+        <div class="event-title">⚠️ B6 1603 departs 11:05 AM · Leave hotel by 8:00 AM</div>
+        <div class="event-desc">JetBlue recommends arriving 2 hours before departure. Uber XL from the hotel takes 45–50 min on a Sunday morning — subway with luggage and two kids is not practical today.</div>
+      </div>
+      <div class="event eat">
+        <div class="event-time">6:30 – 7:15 AM</div>
+        <div class="event-title">☕ Quick breakfast — hotel lobby or corner deli</div>
+        <div class="event-desc">Pack bags the night before. Grab coffee and something light.</div>
+        <div class="event-cost">💰 ~$15–25</div>
+      </div>
+      <div class="event">
+        <div class="event-time">7:15 – 7:30 AM</div>
+        <div class="event-title">🧳 Checkout · Bell desk</div>
+        <div class="event-desc">Formal checkout. Request Uber before coming downstairs.</div>
+      </div>
+      <div class="event">
+        <div class="event-time">7:30 AM</div>
+        <div class="event-title">🚕 Uber XL → JFK Terminal 5</div>
+        <div class="event-desc">~45–50 min Sunday morning. Arrives JFK T5 approximately 8:15–8:20 AM.</div>
+        <div class="event-cost">💰 ~$75–95</div>
+      </div>
+      <div class="event attraction">
+        <div class="event-time">8:15 – 9:00 AM</div>
+        <div class="event-title">✈️ JFK Terminal 5 · Check-in + Security</div>
+        <div class="event-desc">Use TSA Family Lane — clearly marked in T5. Kiosk check-in if you have boarding passes in the app.</div>
+      </div>
+      <div class="event eat">
+        <div class="event-time">9:00 – 11:00 AM</div>
+        <div class="event-title">🍽️ Breakfast at the gate · JFK T5</div>
+        <div class="event-desc">Shake Shack, Num Pang Kitchen, or the Airspace Lounge. A calm breakfast while the kids watch the planes.</div>
+      </div>
+      <div class="event">
+        <div class="event-time">11:05 AM</div>
+        <div class="event-title">✈️ B6 1603 · JFK → SJU · Seats 19C / 19F</div>
+        <div class="event-desc">Confirmation <strong>JAKXPE</strong>. Rogelio: 19C · Vanessa: 19F. Duration ~3h30.</div>
+      </div>
+      <div class="event">
+        <div class="event-time">3:10 PM</div>
+        <div class="event-title">🏠 Arrives SJU · Puerto Rico</div>
+        <div class="event-desc">Welcome home.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="rain" class="section">
+<div class="section-header">
+    <h2>Rain Day Plan</h2>
+    <p>NYC in June has ~40% chance of rain · A rainy day here is never a lost day</p>
+  </div>
+  <div class="rain-banner">
+    <div class="rain-icon">☁️</div>
+    <div>
+      <h3>Good news: NYC is built for rainy days</h3>
+      <p>The best attractions are indoor. Rain clears the streets and fills museums with energy.</p>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card" style="border-top-color:var(--day3);">
+      <h3>☁️ Light rain day</h3>
+      <ul>
+        <li><span class="icon">🦕</span> AMNH — the perfect rain plan (if you haven't gone yet)</li>
+        <li><span class="icon">🧩</span> Children's Museum of Manhattan (CMOM) — 5 floors of interactive exhibits for ages 6–10. Water play, art, science. One block from the hotel.</li>
+        <li><span class="icon">🎭</span> IMAX at AMC Lincoln Square — giant screen movies, 3 blocks from hotel</li>
+        <li><span class="icon">🛍️</span> Time Warner Center at Columbus Circle — indoor, air-conditioned, great food court</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--rust);">
+      <h3>🌧️ Heavy rain day</h3>
+      <ul>
+        <li><span class="icon">🚀</span> Intrepid Sea, Air &amp; Space Museum — a real aircraft carrier with fighter jets, a submarine, and the Space Shuttle Enterprise. Kids go silent with awe.</li>
+        <li><span class="icon">🎨</span> The Metropolitan Museum of Art — the Egyptian wing and medieval armory are perfect for this age group</li>
+        <li><span class="icon">🧪</span> New York Hall of Science (Queens) — the most hands-on science museum in the city. 25 min by Uber.</li>
+        <li><span class="icon">🚇</span> NY Transit Museum (Brooklyn) — vintage subway cars kids can explore. Perfect for Hot Wheels fans.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day5);">
+      <h3>🌦️ Rain in the morning, sun after</h3>
+      <ul>
+        <li><span class="icon">📚</span> NY Public Library Main Branch — the reading room is stunning and free. 5 min from Rockefeller.</li>
+        <li><span class="icon">🧱</span> LEGO Store at Rockefeller Center — NYC exclusive sets, world's largest LEGO store</li>
+        <li><span class="icon">🍫</span> Dylan's Candy Bar — 3 floors of candy near 59th Street. The kids will lose their minds.</li>
+        <li><span class="icon">🌆</span> SUMMIT One Vanderbilt — 100% indoor, rain or shine. Ideal rain day activity.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--gold);">
+      <h3>🔄 Smart rain day swaps</h3>
+      <ul>
+        <li><span class="icon">↔️</span> Rain on Central Park day → swap with AMNH or SUMMIT</li>
+        <li><span class="icon">↔️</span> Rain on Brooklyn Bridge day → swap with Intrepid or the Met</li>
+        
+        <li><span class="icon">☀️</span> Save Statue of Liberty and Brooklyn Bridge for your sunniest day</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert">
+    <strong>🚫 Avoid in heavy rain:</strong> Statue of Liberty ferry (uncomfortable), Brooklyn Bridge (slippery), Central Park. Reschedule these for sun.
+  </div>
+</div>
+
+<div id="restaurants" class="section">
+<div class="section-header">
+    <h2>The Restaurant Guide</h2>
+    <p>Where New Yorkers actually eat · No tourist traps · All family-friendly</p>
+  </div>
+
+  <div class="restaurant-feature">
+    <h3>🦪 The Mussel Destination — Flex Mussels</h3>
+    <p>1431 3rd Ave, Upper East Side · Saturday Jun 13, dinner · Reserve on OpenTable or Resy<br><br>
+    Direct importers of Prince Edward Island mussels, served in 23 globally-inspired preparations. The Fra Diavolo (spicy tomato broth) and the Parma (parmigiano cream, lemon, toasted garlic, crispy shallots) are the standouts. The broth soaked up with crusty bread is the entire point of the visit. Genuinely family-friendly — young kids eat here all the time. Small room, warm atmosphere, deeply serious about mussels. This is the best mussel restaurant in New York.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card" style="border-top-color:var(--day1);">
+      <h3>Day 1 · Wednesday Jun 10</h3>
+      <ul>
+        <li><span class="icon">🌿</span> <strong>Dinner: Sempre Oggi</strong><br>80 Spring St, SoHo. French brasserie since 1997. Steak frites, raw bar, oysters. 30 min subway from hotel. Reserve via Resy. 7 PM, party of 4.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day2);">
+      <h3>Day 2 · Thursday Jun 11</h3>
+      <ul>
+        <li><span class="icon">🥞</span> <strong>Breakfast: Sarabeth's Central Park South</strong> — NYC icon since 1981. Lemon ricotta pancakes, smoked salmon Benedict. 5 min from hotel. Reserve via OpenTable.</li>
+        <li><span class="icon">🎨</span> <strong>Morning: The Met</strong> — Arms & Armor + Egyptian Wing + Rooftop. $30/adult, kids under 12 free.</li>
+        <li><span class="icon">🥩</span> <strong>Dinner: Keens Steakhouse</strong> — NYC institution since 1885. Porterhouse + mutton chop + 45,000 pipes on ceiling. Reserve via OpenTable. 72 W 36th St, Midtown.</li>
+        
+        <li><span class="icon">🦕</span> <strong>Afternoon: AMNH</strong> — Dinosaurs focused. Titanosaur + T-Rex. ~2.5 hours.</li>
+        <li><span class="icon">🌮</span> <strong>Lunch: El Mitote</strong> — Best Mexican on the UWS per Infatuation. Comida corrida, pozole, frozen margaritas. 208 Columbus Ave. Walk-ins only, arrive at noon.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day3);">
+      <h3>Day 3 · Friday Jun 12</h3>
+      <ul>
+        <li><span class="icon">🍪</span> <strong>Breakfast: Levain Bakery</strong> — The cookies. Columbus Ave, 5 min from hotel.</li>
+        <li><span class="icon">🦪</span> <strong>Lunch: Grand Central Oyster Bar</strong> — Inside Grand Central since 1913. East Coast oysters + legendary chowder. Counter seating at the raw bar. Reserve via OpenTable.</li>
+        <li><span class="icon">💍</span> <strong>Catbird @ Rockefeller</strong> — 49th St. Forever Bracelet + fine jewelry. Walk-ins welcome.</li>
+        <li><span class="icon">👠</span> <strong>Saks Fifth Avenue</strong> — 611 Fifth Ave. Shoe floors 5 &amp; 8. Best designer shoe edit in NYC.</li>
+        <li><span class="icon">👜</span> <strong>Gucci Flagship</strong> — 725 Fifth Ave. World's largest. Three floors. Try the Horsebit loafers.</li>
+        <li><span class="icon">🍝</span> <strong>Dinner: Balthazar, SoHo</strong> — French brasserie since 1997. Steak frites, raw bar, oysters. E/M train from 5th Ave → Spring St (15 min). Legendary. Reserve for 4.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day4);">
+      <h3>Day 4 · Saturday Jun 13</h3>
+      <ul>
+        <li><span class="icon">☕</span> <strong>Breakfast: Hotel / quick deli</strong> — Early ferry day. Keep it simple.</li>
+        <li><span class="icon">🍕</span> <strong>Lunch: Juliana's, DUMBO</strong> — Coal-fired pizza. Walk from DUMBO ferry stop.</li>
+        <li><span class="icon">📖</span> <strong>Printed Matter (Chelsea)</strong> — Artists' books, zines, prints. 50-year-old NYC art institution. $5–$80.</li>
+        
+        <li><span class="icon">🎨</span> <strong>Artists &amp; Fleas, Chelsea Market</strong> — Local art at real prices. $25–$300. Walk the High Line after.</li>
+        <li><span class="icon">🦪</span> <strong>Dinner: Flex Mussels, Upper East Side</strong> — The mussel night. 5 min from Chelsea Market. Reserve weeks ahead.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day5);">
+      <h3>Day 5 · Sunday Jun 14</h3>
+      <ul>
+        
+        <li><span class="icon">☕</span> <strong>Breakfast: Quick grab &amp; go</strong> — Hotel lobby or corner deli. Flight departs 11:05 AM — no time for a sit-down. Pack bags the night before.</li>
+        <li><span class="icon">🍽️</span> <strong>Gate breakfast: JFK T5</strong> — Shake Shack, Num Pang, or the Airspace Lounge. Eat at the gate while the kids watch the planes.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--stone);">
+      <h3>🚫 Skip these</h3>
+      <ul>
+        <li><span class="icon">❌</span> Hard Rock Cafe, Ellen's Stardust — tourist traps, mediocre food</li>
+        <li><span class="icon">❌</span> Most Times Square restaurants — overpriced, average</li>
+        <li><span class="icon">⚠️</span> Peter Luger — iconic steak but cash-only, famously brusque, not ideal with young kids</li>
+        <li><span class="icon">⚠️</span> Katz's Deli — legendary but chaotic system and intense weekend crowds. If curious, go at 10:30 AM on a weekday.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="reservations" class="section">
+  <div class="section-header">
+    <h2>Reservations</h2>
+    <p>Everything to book before you travel · Ordered by urgency · June is peak season</p>
+  </div>
+
+  <div class="alert">
+    <strong>Book this week.</strong> June is peak season in NYC. The Statue of Liberty, Flex Mussels, and SUMMIT sell out on Saturday slots weeks ahead.
+  </div>
+
+  <ul class="checklist">
+    <li>
+      <div class="check-icon">!</div>
+      <div>
+        <strong>🗽 Statue of Liberty + Ellis Island Ferry</strong><br>
+        <span class="urgency">⚡ Book today</span> &nbsp;·&nbsp; nps.gov/stli<br>
+        Pedestal Access, Saturday Jun 13, first AM slot. ~$24 adult / $14 child.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">!</div>
+      <div>
+        <strong>🦪 Flex Mussels · Upper East Side · 1431 3rd Ave</strong><br>
+        <span class="urgency">⚡ Book today</span> &nbsp;·&nbsp; OpenTable or Resy<br>
+        Saturday Jun 13, 7 PM, party of 4. Small room, Saturday nights go fast.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">!</div>
+      <div>
+        <strong>🌆 SUMMIT One Vanderbilt</strong><br>
+        <span class="urgency">⚡ Book today</span> &nbsp;·&nbsp; summitov.com<br>
+        Timed entry — cannot walk in. Friday Jun 12, 1:20 PM slot. ~$44–50 adult / $33–38 child.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">✓</div>
+      <div>
+        <strong>🦕 American Museum of Natural History</strong><br>
+        <span class="urgency">This week</span> &nbsp;·&nbsp; amnh.org<br>
+        Thursday Jun 11. Add Hayden Planetarium + 2026 dinosaur exhibit. ~$25 adult / $14 child.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">✓</div>
+      <div>
+        <strong>🥂 Balthazar · SoHo</strong><br>
+        <span class="urgency">This week</span> &nbsp;·&nbsp; balthazarny.com · Resy<br>
+        Friday Jun 12, 8 PM, party of 4. Reserve via Resy — fills up fast every night. 80 Spring St. · E/M train from 5th Ave → Spring St, 15 min.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">✓</div>
+      <div>
+        <strong>🦪 Grand Central Oyster Bar</strong><br>
+        <span class="urgency">This week</span> &nbsp;·&nbsp; OpenTable<br>
+        Friday Jun 12, 11:30 AM, party of 4. Request counter seating at the raw bar. Open Mon–Fri only.
+      </div>
+    </li>
+    
+    <li>
+      <div class="check-icon">✓</div>
+      <div>
+        <strong>🥞 Sarabeth's Central Park South</strong><br>
+        <span class="urgency">This week</span> &nbsp;·&nbsp; OpenTable<br>
+        Thursday Jun 11, 8:30 AM, party of 4. Ask for window table facing Central Park.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">✓</div>
+      <div>
+        <strong>🍝 Sempre Oggi · Upper West Side</strong><br>
+        <span class="urgency">✅ Reservado</span> &nbsp;·&nbsp; semprenyc.com · OpenTable<br>
+        Wednesday Jun 10, 7:45 PM, party of 4. Confirmed. 164 W 75th St · 6 min from hotel.
+      </div>
+    </li>
+    <li>
+      <div class="check-icon">✓</div>
+      <div>
+        <strong>🥩 Keens Steakhouse</strong><br>
+        <span class="urgency">This week</span> &nbsp;·&nbsp; keens.com via Resy<br>
+        Thursday Jun 11, 7 PM, party of 4.
+      </div>
+    </li>
+  </ul>
+
+  <div class="section-divider"><span>Walk-in or free entry</span></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>No reservation needed</h3>
+      <ul>
+        <li><span class="icon">🌳</span> Central Park — always free</li>
+        <li><span class="icon">🌉</span> Brooklyn Bridge — free to walk</li>
+        <li><span class="icon">🏛️</span> Grand Central Terminal — free</li>
+        <li><span class="icon">🪩</span> FAO Schwarz — free to enter</li>
+        <li><span class="icon">🎡</span> Central Park Carousel — $4 at the door</li>
+        <li><span class="icon">🧱</span> LEGO Store Rockefeller — free to browse</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>Juliana's Pizza · DUMBO</h3>
+      <ul>
+        <li><span class="icon">🍕</span> Walk-in only — no reservations accepted</li>
+        <li><span class="icon">⏰</span> Sat 11:30 AM–3:15 PM · 4–9 PM</li>
+        <li><span class="icon">📍</span> 19 Old Fulton St, DUMBO</li>
+        <li><span class="icon">💡</span> Arrive at 12:45 PM to avoid peak lunch crowd</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+
+<div id="budget" class="section">
+<div class="section-header">
+    <h2>Estimated Budget</h2>
+    <p>4 people · 2 adults + 2 kids · 5 days · Mid-to-high curated spend</p>
+  </div>
+  <div class="alert alert-gold">
+    <strong>📌 Note:</strong> June 2026 estimates for <strong>4 people (2 adults + 2 children)</strong>. Restaurant figures are for full meals without premium drinks. Hotel not included — Empire is already booked.
+  </div>
+  <table class="budget-table">
+    <thead>
+      <tr><th>Category</th><th>Detail</th><th class="amount">Estimate</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>🎨 The Metropolitan Museum of Art</td><td>Admission 2A · Kids under 12 free</td><td class="amount">$60</td></tr>
+      <tr><td>🦕 AMNH</td><td>Admission 2A + 2K · Afternoon focused visit (no Space Show)</td><td class="amount">$78–95</td></tr>
+      <tr><td>🌆 SUMMIT One Vanderbilt</td><td>4 tickets (2A + 2K), Friday morning slot</td><td class="amount">$155–175</td></tr>
+      <tr><td>🗽 Statue of Liberty</td><td>Reserve ferry + Pedestal Access × 4</td><td class="amount">$95–115</td></tr>
+      <tr><td>🎡 Central Park</td><td>Carousel × 4 + rowboats</td><td class="amount">$40–60</td></tr>
+      
+      <tr><td>🍽️ Restaurants (5 days)</td><td>~15 meals · 4 people · Sempre Oggi · Keens · Balthazar · Flex Mussels etc.</td><td class="amount">$950–1,200</td></tr>
+      <tr><td>🚗 Transport</td><td>Uber XL × 2 airport + daily Ubers + subway + ferry</td><td class="amount">$200–260</td></tr>
+      <tr><td>✈️ Flights SJU → JFK</td><td>JetBlue B6 904, 4 people, round-trip (ref. only)</td><td class="amount">$800–1,200</td></tr>
+      <tr><td>🛍️ Shopping / Souvenirs</td><td>FAO Schwarz, LEGO Store, AMNH shop</td><td class="amount">$150–300</td></tr>
+      <tr><td>💊 Buffer</td><td>Snacks, spontaneous entries, emergencies</td><td class="amount">$120–180</td></tr>
+    </tbody>
+    <tfoot>
+      <tr class="total"><td colspan="2"><strong>TOTAL ESTIMATED (hotel not included)</strong></td><td class="amount"><strong>$2,640–3,800</strong></td></tr>
+    </tfoot>
+  </table>
+  <div class="section-divider"><span>Where to spend and where to save</span></div>
+  <div class="info-grid">
+    <div class="info-card" style="border-top-color:var(--sage);">
+      <h3>💡 Save without sacrificing</h3>
+      <ul>
+        <li><span class="icon">🎟️</span> NYC Explorer Pass (3–7 attractions) — can bundle SUMMIT + Liberty + AMNH at a discount</li>
+        <li><span class="icon">🍕</span> Keep lunches casual — delis and food halls in NYC are excellent and half the price</li>
+        <li><span class="icon">🚇</span> Subway where practical — faster than Uber in rush hour and a real NYC experience</li>
+        <li><span class="icon">⛴️</span> NYC Ferry ($4/person) to Brooklyn instead of Uber — cheaper and beautiful</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--gold);">
+      <h3>✨ Worth spending more on</h3>
+      <ul>
+        <li><span class="icon">🗽</span> Statue of Liberty — Pedestal access is the full experience, worth it</li>
+        <li><span class="icon">🦕</span> AMNH Space Show — the planetarium at this age is almost transcendent</li>
+        <li><span class="icon">🦪</span> Flex Mussels — don't skip this dinner, it's the food highlight of the trip</li>
+        <li><span class="icon">🌆</span> SUMMIT over Empire State — better experience, similar price</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="top10" class="section">
+<div class="section-header">
+    <h2>Top 10 Memories They'll Keep Forever</h2>
+    <p>The moments your kids will still talk about when they're adults</p>
+  </div>
+  <div class="top10-grid">
+    <div class="top10-item">
+      <div class="top10-num">01</div>
+      <div class="top10-content">
+        <h4>Standing under the Titanosaur</h4>
+        <p>122 feet of dinosaur, neck touching the ceiling. The scale is incomprehensible. Kids go completely silent. That silence is the memory.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">02</div>
+      <div class="top10-content">
+        <h4>Floating over Manhattan at SUMMIT</h4>
+        <p>Glass platforms suspended 1,063 feet above Madison Avenue. Walking on air above the most famous city in the world. Ages 6–7 think it's actual magic.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">03</div>
+      <div class="top10-content">
+        <h4>The FAO Schwarz floor piano</h4>
+        <p>The same piano where Tom Hanks danced in Big. Your kids will dance on it. A photo they'll show when they're grown.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">04</div>
+      <div class="top10-content">
+        <h4>The Statue appearing from the ferry</h4>
+        <p>The moment she first emerges from the horizon. Watch your kids' faces at that exact second. That's the photograph and the memory at once.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">05</div>
+      <div class="top10-content">
+        <h4>Walking the Brooklyn Bridge</h4>
+        <p>The wind, the stone towers, the full Manhattan skyline behind you. One of the most cinematic experiences any city on earth offers.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">06</div>
+      <div class="top10-content">
+        <h4>The Space Show at the Hayden Planetarium</h4>
+        <p>Reclining seats, the entire universe unfolding overhead. For kids this age it borders on a spiritual experience.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">07</div>
+      <div class="top10-content">
+        <h4>Climbing Alice in Wonderland</h4>
+        <p>Kids from around the world climb on Alice, the Mad Hatter, the Cheshire Cat in Central Park. A magical corner of the park that belongs to the children.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">08</div>
+      <div class="top10-content">
+        <h4>The mussels at Flex</h4>
+        <p>The broth, the bread, the 23 preparations. For the adults, the food memory of the trip. The kids will remember the warm room and the enormous pots.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">09</div>
+      <div class="top10-content">
+        <h4>The 94-foot blue whale</h4>
+        <p>Suspended from the ceiling — 21,000 pounds of the largest animal that ever lived, hanging overhead. The museum kid will want to stay under it forever.</p>
+      </div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">10</div>
+      <div class="top10-content">
+        <h4>The first Levain cookie</h4>
+        <p>Walking down Columbus Ave on a June morning, warm cookie in hand. Small moments become rituals. They'll ask for Levain every time they're in New York for the rest of their lives.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="tips" class="section">
+<div class="section-header">
+    <h2>Pro Tips</h2>
+    <p>What only people who've done NYC with young kids know · Mistakes to avoid</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card" style="border-top-color:var(--gold);">
+      <h3>🎒 Pace &amp; logistics</h3>
+      <ul>
+        <li><span class="icon">⏰</span> <strong>Eat early, move early:</strong> Lunch at 12 PM when places open. The 1–2 PM rush doubles wait times.</li>
+        <li><span class="icon">🌡️</span> June in NYC hits 88–92°F. Carry water in thermoses from the hotel every day.</li>
+        <li><span class="icon">🎒</span> Pack snacks in the bag — quick food options on the street are expensive.</li>
+        <li><span class="icon">👟</span> Proper walking shoes for the kids, not sandals. Active days mean 4–6 miles on foot.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--rust);">
+      <h3>🚫 Classic mistakes</h3>
+      <ul>
+        <li><span class="icon">❌</span> <strong>6+ activities in one day.</strong> With ages 6–7, 2–3 is the real ceiling.</li>
+        <li><span class="icon">❌</span> <strong>Times Square on foot at night.</strong> Extreme crowds, aggressive vendors, sensory overload for kids.</li>
+        <li><span class="icon">❌</span> <strong>Missing the Washington St DUMBO photo.</strong> It's the most iconic NYC shot you'll ever take.</li>
+        <li><span class="icon">❌</span> Not booking Liberty tickets early. Saturday summer ferries sell out weeks ahead.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--sage);">
+      <h3>🚇 Smart transport</h3>
+      <ul>
+        <li><span class="icon">🚇</span> Subway is safe and fast. Lines A/C/D from Columbus Circle cover 80% of Manhattan. Load a MetroCard or use a contactless card.</li>
+        <li><span class="icon">🚕</span> Uber XL for airport runs and when the kids are exhausted.</li>
+        <li><span class="icon">⛴️</span> NYC Ferry ($4/person) to Brooklyn — scenic, cheap, the kids love it.</li>
+        <li><span class="icon">🚶</span> Your hotel zone is the most walkable in NYC. Hotel → AMNH → Central Park all on foot.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day5);">
+      <h3>📸 Shots you cannot miss</h3>
+      <ul>
+        <li><span class="icon">📸</span> Washington St + Manhattan Bridge, DUMBO — the NYC photo</li>
+        <li><span class="icon">📸</span> Bethesda Fountain, Central Park — fountain with the lake behind</li>
+        <li><span class="icon">📸</span> Brooklyn Bridge mid-span — full skyline behind you</li>
+        <li><span class="icon">📸</span> SUMMIT mirror rooms — infinite reflections with the kids</li>
+        <li><span class="icon">📸</span> Under the Titanosaur looking straight up</li>
+        <li><span class="icon">📸</span> Alice in Wonderland statue — kids climbing, colorful, magical</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--day3);">
+      <h3>🧩 For their specific interests</h3>
+      <ul>
+        <li><span class="icon">🚗</span> <strong>Hot Wheels:</strong> FAO Schwarz has a curated section. AMNH shop also carries quality die-cast.</li>
+        <li><span class="icon">🧱</span> <strong>LEGO:</strong> LEGO Store at Rockefeller — NYC exclusive sets you can't find in Puerto Rico. Budget $50–100.</li>
+        <li><span class="icon">🦕</span> <strong>Dinosaurs:</strong> The AMNH gift shop is the best dinosaur store on earth. Figures, fossils, books, playsets.</li>
+        <li><span class="icon">🔬</span> <strong>Museum kid:</strong> Consider Children's Museum of Manhattan (CMOM) as a bonus — 5 min from hotel, 5 floors of interactive science.</li>
+      </ul>
+    </div>
+    <div class="info-card" style="border-top-color:var(--stone);">
+      <h3>🌙 For the two of you</h3>
+      <ul>
+        <li><span class="icon">🥂</span> Empire Hotel Rooftop — Happy Hour M–F 2–6 PM while the kids rest. Stunning views.</li>
+        <li><span class="icon">🌉</span> Two adults makes the Brooklyn Bridge easier — one ahead with the kids, one behind managing pace and bags.</li>
+        <li><span class="icon">🔄</span> Build in 1 hotel hour each afternoon (3–4 PM). Non-negotiable. It's what makes the evenings good.</li>
+        <li><span class="icon">🦪</span> The Flex Mussels dinner is as much for you as for the kids. Savor it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert alert-sage">
+    <strong>🎯 Most important tip:</strong> Your Upper West Side base is a strategic advantage. The UWS has everything — real neighborhood feel, AMNH steps away, Central Park one block over, subway access anywhere. Treat the hotel as home base without apology. Let the city come to you.
+  </div>
+</div>
+
+
+<footer>
+  Built for <em>a family that travels with intention</em> · NYC June 10–14, 2026<br>
+  Empire Hotel, Upper West Side · JetBlue B6 904 · SJU → JFK · 2 adults + 2 kids
+</footer>
+
+<script>
+(function() {
+  var tabs = document.querySelectorAll(".tab");
+  var sects = document.querySelectorAll(".section");
+  for (var k = 0; k < tabs.length; k++) {
+    (function(tab) {
+      tab.addEventListener("click", function() {
+        for (var i = 0; i < sects.length; i++) sects[i].classList.remove("active");
+        for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove("active");
+        var s = document.getElementById(tab.getAttribute("data-tab"));
+        if (s) s.classList.add("active");
+        tab.classList.add("active");
+        window.scrollTo(0, 0);
+      });
+    })(tabs[k]);
+  }
+})();
+</script>
+</body>
+</html>
